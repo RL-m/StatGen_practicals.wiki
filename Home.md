@@ -35,9 +35,8 @@ For Mac, please pass the permission manually (`System Settings > Privacy & Secur
 
 ## Step3. Open the terminal and download the datasets
 ### a. Open the terminal
-For Mac, use `Command (⌘) + Space` and enter "terminal" to open.
 
-For Windows, use `Win + R` and enter "cmd" to open.
+RStudio `View > Move Focus to Terminal`
 
 ### b. Clone a “StatGen_practicals" folder to the current address (<1min)
     git clone https://github.com/RL-m/StatGen_practicals.git
@@ -47,17 +46,16 @@ For Windows, use `Win + R` and enter "cmd" to open.
 <img width="202" alt="Screenshot 2025-07-09 at 13 37 08" src="https://github.com/user-attachments/assets/cefd4774-aa77-40ec-9d80-7a1cf495c447" />
 
 
-## Step4. Organize the target folder
+## Step4. Organize your working address
 ### a. Prepare your working address
-    pwd # shown bellow is your target folder
-    # Usually, it is /Users/yourname/StatGen_practicals for Mac and "" for Windows
+    pwd # shown bellow is your working address
+    # Usually, it is /Users/yourname/StatGen_practicals for Mac and /c/Users/yourname/StatGen_practicals for Windows
 
 ### b. Move the downloaded software to the target folder
 
     mv /Where/you/download/gcta ./gcta 
-    # For Mac the gcta software is usually in  /Users/yourname/Downloads/gcta-1.94.1-macOS-x86_64/gcta-1.94.1
-    # For Windows
-
+    # For Mac, the GCTA software is usually in  /Users/yourname/Downloads/gcta-1.94.1-macOS-x86_64/gcta-1.94.1
+    # For Windows, the GCTA software is usually in /c/Users/yourname/Downloads/gcta-1.94.1-Win-x86_64/gcta-1.94.1-Win-x86_64/exe/gcta64.exe
     mv /Where/you/download/smr ./smr
 
 ### c. Make sure GCTA and SMR are able to run
@@ -72,8 +70,13 @@ If GCTA and SMR are running normally, the following message will show up.
 
 # Practice 1. Simulate a GWAS data
 ## Step1. Randomly select 5 causal variants with non-zero effect sizes on the phenotype (R)
-    setwd("/Your/address/StatGen_practicals") # enter the target folder in R
+    workAdd <- "/Your/address/StstGen_practicals" # copy your working address from Terminal `pwd` output.
+    # For Windows, you need to change the "/c/Users" prefix into "C:/Users"
+    
+    setwd(workAdd) # enter the working address in R
+    
     system("tar -xzvf 1kgp3_EUR.hg38.hp3.tar.gz") # unpack the genotype files
+    
     # read the genotype file
     bim <- fread("1kgp3_EUR.hg38.hp3.bim",col.names=c("CHR","SNP","MOL","POS","A1","A2"), colClasses=c(rep("character",6)))
     head(bim)
@@ -193,7 +196,7 @@ We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/sm
 
 # Practice 3. GSMR analysis
 ## Step1. Generate exposure and outcome files
-    system('echo "LDL\t/Users/maruilei/Desktop/StatGen_practicals/test/LDL_2021_Nature.hp3.ma" > exposure.list')
+    system('echo "LDL\t/Users/yourname/StatGen_practicals/test/LDL_2021_Nature.hp3.ma" > exposure.list')
     system('echo "CAD\t/Users/maruilei/Desktop/StatGen_practicals/test/CAD_NG2022.hp3.ma" > outcome.list')
     system('echo "HDL\t/Users/maruilei/Desktop/StatGen_practicals/test/HDL_2021_Nature.hp3.ma" >> outcome.list')
     system('echo "IQ\t/Users/maruilei/Desktop/StatGen_practicals/test/IQ_NG_2018.hp3.ma" >> outcome.list')
