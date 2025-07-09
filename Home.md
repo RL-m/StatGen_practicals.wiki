@@ -220,10 +220,10 @@ We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/sm
 
 # Practice 3. GSMR analysis
 ## Step1. Generate exposure and outcome files
-    system(paste0('echo "LDL\t',workAdd,'/LDL_2021_Nature.hp3.ma" > exposure.list'))
-    system(paste0('echo "CAD\t',workAdd,'/CAD_NG2022.hp3.ma" > outcome.list'))
-    system(paste0('echo "HDL\t',workAdd,'/HDL_2021_Nature.hp3.ma" >> outcome.list'))
-    system(paste0('echo "IQ\t',workAdd,'/IQ_NG_2018.hp3.ma" >> outcome.list'))
+    system('echo "LDL\t/Your/working/address/LDL_2021_Nature.hp3.ma" > exposure.list')
+    system('echo "CAD\t/Your/working/address/CAD_NG2022.hp3.ma" > outcome.list')
+    system('echo "HDL\t/Your/working/address/HDL_2021_Nature.hp3.ma" >> outcome.list')
+    system('echo "IQ\t/Your/working/address/IQ_NG_2018.hp3.ma" >> outcome.list')
 
 Set LDL as the exposure. Set CAD, HDL, and IQ as outcomes.
 
