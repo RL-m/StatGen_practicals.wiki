@@ -37,7 +37,7 @@ For Mac, please pass the permission manually (`System Settings > Privacy & Secur
 ### a. Open the terminal
 For Mac, use `Command (⌘) + Space` and enter "terminal" to open.
 
-For Windows,
+For Windows, use `Win + R` and enter "cmd" to open.
 
 ### b. Clone a “StatGen_practicals" folder to the current address (<1min)
     git clone https://github.com/RL-m/StatGen_practicals.git
