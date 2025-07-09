@@ -182,6 +182,11 @@ CAD.smr and CAD.snp_failed_freq_ck.list will be generated
     # [1] 50 21
 
 50 genes associated with CAD passed the SMR test.
+
+![SMR_CAD_NT5C2_locus_plot](https://github.com/user-attachments/assets/e6e4cb08-4c9f-44fb-8578-6c481d62df4f)
+<img width="426" alt="Screenshot 2025-07-09 at 13 23 37" src="https://github.com/user-attachments/assets/e67b20b2-a42e-4fba-8cbb-d2c3583ab59b" />
+
+
 We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/smr-portal/database).
 
 # Practice 3. GSMR analysis
