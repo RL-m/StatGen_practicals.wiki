@@ -43,7 +43,8 @@ For Windows, use `Win + R` and enter "cmd" to open.
     git clone https://github.com/RL-m/StatGen_practicals.git
     cd StatGen_practicals # Enter the folder
     ls # list all the datasets in the folder
-<img width="1030" alt="Screenshot 2025-07-09 at 09 35 24" src="https://github.com/user-attachments/assets/ec79fb00-d8b1-4385-9bd5-2f8ebc751a6b" />
+
+<img width="202" alt="Screenshot 2025-07-09 at 13 37 08" src="https://github.com/user-attachments/assets/cefd4774-aa77-40ec-9d80-7a1cf495c447" />
 
 
 ## Step4. Organize the target folder
@@ -208,13 +209,12 @@ test.gsmr, test.eff_plot.gz, test.freq.badsnps, and test.badsnps files will be g
     source("gsmr_plot.r")
     gsmr_data = read_gsmr_data("test.eff_plot.gz")
     gsmr_summary(gsmr_data)
-    plot_gsmr_effect(gsmr_data, "LDL", "CAD", "red") # LDL as the exposure, CAD as the outcome
-    plot_gsmr_effect(gsmr_data, "LDL", "HDL", "red") # LDL as the exposure, HDL as the outcome
-    plot_gsmr_effect(gsmr_data, "LDL", "IQ", "red") # LDL as the exposure, IQ as the outcome
+    plot_gsmr_effect(gsmr_data, expo_str = "LDL", outcome_str = "CAD", "red") # LDL as the exposure, CAD as the outcome
+    plot_gsmr_effect(gsmr_data, expo_str = "LDL", outcome_str = "HDL", "red") # LDL as the exposure, HDL as the outcome
+    plot_gsmr_effect(gsmr_data, expo_str = "LDL", outcome_str = "IQ", "red") # LDL as the exposure, IQ as the outcome
 
-<img width="300" alt="Screenshot 2025-07-09 at 10 35 11" src="https://github.com/user-attachments/assets/e4318802-a184-4c70-a41d-9741469769eb" />
+<img width="302" alt="Screenshot 2025-07-09 at 14 08 28" src="https://github.com/user-attachments/assets/cf6468a3-4557-487a-a6ee-46c81971ff86" />
 
-<img width="300" alt="Screenshot 2025-07-09 at 10 34 42" src="https://github.com/user-attachments/assets/d82a2092-4ab5-4860-9c42-3d6fd9ea68d7" />
+<img width="294" alt="Screenshot 2025-07-09 at 14 09 10" src="https://github.com/user-attachments/assets/aceb880c-9830-4c08-b933-5126f7594036" />
 
-<img width="303" alt="Screenshot 2025-07-09 at 10 33 42" src="https://github.com/user-attachments/assets/10e222c8-bedc-4834-b23f-e0dc8d0da45b" />
-
+<img width="299" alt="Screenshot 2025-07-09 at 14 09 48" src="https://github.com/user-attachments/assets/66f82627-bdc2-4305-807b-63ecbae24fbb" />
