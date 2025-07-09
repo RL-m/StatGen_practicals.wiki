@@ -1,5 +1,6 @@
 Welcome to the StatGen_practicals wiki!
 # Prepare the data and software
+
 ## Step1. Download the matched version of GCTA and SMR
 
 
