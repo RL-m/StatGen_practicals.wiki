@@ -145,8 +145,8 @@ test.fastGWA will be generated
     class(plot.use$P) <- "numeric"
     # draw and output
     CMplot(plot.use,type="p",plot.type="m",LOG10=TRUE,threshold=5e-8,threshold.lty=2,
-       threshold.lwd=1, threshold.col="grey",amplify=TRUE,
-       file.output=FALSE,verbose=TRUE,width=14,height=6,cex=0.8,band=0.5,
+       threshold.lwd=1, threshold.col="grey",amplify=TRUE,file="pdf",
+       file.output=TRUE,verbose=TRUE,width=14,height=6,cex=0.8,band=0.5,
        col=c("#0073C2FF","#EFC000","#868686","#CD534C","#7AA6DC","#003C67","#8F7700","#3B3B3B","#A73030","#4A6990"))
 
 <img width="1086" alt="Screenshot 2025-07-09 at 14 24 30" src="https://github.com/user-attachments/assets/9bd8da4f-cab9-44ab-87eb-262ccd91dca9" />
