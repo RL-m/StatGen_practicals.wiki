@@ -96,7 +96,7 @@ test.par, test.phen, and test.log will be generated
 
 test.grm.N.bin, test.grm.bin, test.grm.id, and a new test.log will be generated
 
-## Step4. Calculate heritability (GCTA) (<1 sec)
+## Step4. Calculate heritability (GCTA) (< 1 sec)
     system("./gcta --grm test --pheno test.phen --reml --out test")
     system("cat test.hsq")
 
@@ -105,7 +105,7 @@ test.hsq will be generated
 <img width="235" alt="Screenshot 2025-07-09 at 13 32 04" src="https://github.com/user-attachments/assets/041e98fb-bde9-443f-ad3d-dab7570d8fa3" />
 
 
-## Step5. Calculate PCA (GCTA) (<1 sec)
+## Step5. Calculate PCA (GCTA) (< 1 sec)
     system("./gcta --grm test --pca --out test")
 
 test.eigenval and test.eigenvec will be generated
@@ -122,7 +122,7 @@ test.eigenval and test.eigenvec will be generated
 <img width="593" alt="Screenshot 2025-07-09 at 09 58 42" src="https://github.com/user-attachments/assets/8a20ca10-2153-4a92-a226-67a8ba5d8358" />
 
 ## Step6. Perform GWAS (GCTA-fastGWA)
-### a. Make sparse grm (<1 sec)
+### a. Make sparse grm (< 1 sec)
     system("./gcta --grm test --make-bK-sparse 0.05 --out test")
 
 test.grm.sp and test.grm.id will be generated
@@ -135,7 +135,7 @@ test.fastGWA will be generated
 
 <img width="825" alt="Screenshot 2025-07-09 at 10 02 22" src="https://github.com/user-attachments/assets/a8d1cdc2-349b-4eb1-a46b-572106e031d6" />
 
-### c. Generate Manhattan plot # (3 minutes)
+### c. Generate Manhattan plot (3 minutes)
     library(CMplot)
     # read in summary statistics
     gwas.df<- fread("test.fastGWA",header=T)
@@ -149,7 +149,7 @@ test.fastGWA will be generated
        file.output=FALSE,verbose=TRUE,width=14,height=6,cex=0.8,band=0.5,
        col=c("#0073C2FF","#EFC000","#868686","#CD534C","#7AA6DC","#003C67","#8F7700","#3B3B3B","#A73030","#4A6990"))
 
-<img width="540" alt="Screenshot 2025-07-09 at 10 24 39" src="https://github.com/user-attachments/assets/7810e434-d82c-4fd2-8961-f235dc18eec4" />
+<img width="1086" alt="Screenshot 2025-07-09 at 14 24 30" src="https://github.com/user-attachments/assets/9bd8da4f-cab9-44ab-87eb-262ccd91dca9" />
 
 
 
