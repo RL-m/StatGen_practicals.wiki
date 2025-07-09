@@ -59,7 +59,7 @@ For Windows,
 
     mv /Where/you/download/smr ./smr
 
-### c. Make sure GCTA and SMR is able to run
+### c. Make sure GCTA and SMR are able to run
     ./gcta
     ./smr
 
