@@ -220,10 +220,10 @@ We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/sm
 
 # Practice 3. GSMR analysis
 ## Step1. Generate exposure and outcome files
-    system('echo "LDL\t/Your/working/address/LDL_2021_Nature.hp3.ma" > exposure.list')
-    system('echo "CAD\t/Your/working/address/CAD_NG2022.hp3.ma" > outcome.list')
-    system('echo "HDL\t/Your/working/address/HDL_2021_Nature.hp3.ma" >> outcome.list')
-    system('echo "IQ\t/Your/working/address/IQ_NG_2018.hp3.ma" >> outcome.list')
+    exposure <- data.frame(ID="LDL",ADD=paste0(workAdd,"/LDL_2021_Nature.hp3.ma"))
+    outcome <- data.frame(ID=c("CAD","HDL","IQ"),ADD=paste0(workAdd,c("/CAD_NG2022.hp3.ma","/HDL_2021_Nature.hp3.ma","/IQ_NG_2018.hp3.ma")))
+    fwrite(exposure,paste0(workAdd,"/exposure.list"),quote=F,sep="\t",col.names=F,row.names=F)
+    fwrite(outcome,paste0(workAdd,"/outcome.list"),quote=F,sep="\t",col.names=F,row.names=F) 
 
 Set LDL as the exposure. Set CAD, HDL, and IQ as outcomes.
 
