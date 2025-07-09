@@ -2,37 +2,64 @@ Welcome to the StatGen_practicals wiki!
 # Prepare the data and software
 
 ## Step1. Download the matched version of GCTA and SMR
-
+### a. Download
+[GCTA](https://yanglab.westlake.edu.cn/software/gcta/#Download)
+[SMR](https://yanglab.westlake.edu.cn/software/smr/#Download)
+For **Mac chip** please choose the "arm64" version.
+### b. Unzip (and pass the permission of Mac)
 
 ## Step2. Download the R and R studio
-
-Open the R studio and install the following R packages
-`install.packages("data.table")
-install.packages("CMplot")`
-Make sure these packages are able to be used:
-`library(data.table)
-library(CMplot)`
+### a. Download
+[R](https://cran.rstudio.com/)
+[R studio](https://posit.co/download/rstudio-desktop/)
+### b. Open the R studio and install the following R packages
+`install.packages("data.table") # for faster input and output`
+`install.packages("CMplot") # for Manhattan plot`
+`library(data.table)`
+`library(CMplot)`
 
 ## Step3. Open the terminal and download the datasets
-`git clone https://github.com/RL-m/StatGen_practicals.git`
+For Mac,
+For Windows,
+`git clone https://github.com/RL-m/StatGen_practicals.git # clone a "StatGen_practicals"folder to the current address`
 
 ## Step4. Organize the target folder
-`pwd # this command shows your current address
-cd StatGen_practicals # enter the target folder
-mv /Download/gcta ./gcta # move the downloaded GCTA software into the target folder
-mv /Download/smr ./smr # move the downloaded SMR software into the target folder
-./gcta # make sure the GCTA is able to run`
-If the GCTA is running normally...
+Get your current address
+`pwd`
+Usually, it is "/Users/yourname" for Mac and "" for Windows
+Enter the target folder
+`cd StatGen_practicals`
+Move the downloaded GCTA software into the target folder
+`mv /Where/you/download/gcta ./gcta`
+Move the downloaded SMR software into the target folder
+`mv /Where/you/download/smr ./smr`
+Make sure the GCTA is able to run
+'.1/gcta`
+
+If the GCTA is running normally, the following message will show up.
+
 <img width="574" alt="Screenshot 2025-07-08 at 22 54 07" src="https://github.com/user-attachments/assets/674929a3-b57a-4bd3-b77a-6de7ca0ee6a6" />
-Make sure things are the same for the SMR software.
+
+Make sure the SMR is able to run
+`./smr`
+
+<img width="482" alt="image" src="https://github.com/user-attachments/assets/1abd00bb-6f5c-4e51-aa29-e22a7af49f9b" />
+
 
 # Practice1. Simulate a GWAS data
-`# sample causal variants #
-setwd("/Users/maruilei/Desktop/StatGen_practicals/test")
-library(data.table)
-bim <- fread("1kgp3_EUR.hg38.hp3.bim",col.names=c("CHR","SNP","MOL","POS","A1","A2"), colClasses=c(rep("character",6)))
-snpList <- sample(bim$SNP,5)
-fwrite(as.data.frame(snpList),"test.snplist",row.names=F,col.names=F,quote=F)
+`setwd("/Your/address/StatGen_practicals") # enter the target folder in R`
+
+`system("tar -xzvf 1kgp3_EUR.hg38.hp3.tar.gz") # unpack the genotype files`
+
+`bim <- fread("1kgp3_EUR.hg38.hp3.bim",col.names=c("CHR","SNP","MOL","POS","A1","A2"), colClasses=c(rep("character",6))) # read genotype file`
+
+`head(bim)`
+<img width="252" alt="Screenshot 2025-07-09 at 08 41 02" src="https://github.com/user-attachments/assets/c006d869-3ce0-41ff-96dc-c08a3737f786" />
+
+`snpList <- sample(bim$SNP,5) # randomly select 5 causal variants with non-zero effect sizes on the phenotype`
+
+`fwrite(as.data.frame(snpList),"test.snplist",row.names=F,col.names=F,quote=F) # write the snp list into a text file`
+
 # gcta simulate phenotype # (22 sec)
 system("./gcta --bfile 1kgp3_EUR.hg38.hp3 --simu-qt --simu-causal-loci test.snplist --simu-hsq 0.2 --out test")
 # gcta compute grm # (21 sec)
