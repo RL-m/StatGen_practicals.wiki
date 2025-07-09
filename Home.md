@@ -101,7 +101,8 @@ test.grm.N.bin, test.grm.bin, test.grm.id, and a new test.log will be generated
 
 test.hsq will be generated
 
-<img width="235" alt="Screenshot 2025-07-09 at 09 56 06" src="https://github.com/user-attachments/assets/011ceed0-117e-46ba-8acd-1e6573fd7e95" />
+<img width="235" alt="Screenshot 2025-07-09 at 13 32 04" src="https://github.com/user-attachments/assets/041e98fb-bde9-443f-ad3d-dab7570d8fa3" />
+
 
 ## Step5. Calculate PCA (GCTA) (<1 sec)
     system("./gcta --grm test --pca --out test")
@@ -183,9 +184,9 @@ CAD.smr and CAD.snp_failed_freq_ck.list will be generated
 
 50 genes associated with CAD passed the SMR test.
 
-![SMR_CAD_NT5C2_locus_plot](https://github.com/user-attachments/assets/e6e4cb08-4c9f-44fb-8578-6c481d62df4f)
-<img width="426" alt="Screenshot 2025-07-09 at 13 23 37" src="https://github.com/user-attachments/assets/e67b20b2-a42e-4fba-8cbb-d2c3583ab59b" />
+Following figure shows one of the significant CAD-associated genes: _NT5C2_
 
+<img width="416" alt="image" src="https://github.com/user-attachments/assets/7facb283-a93a-4d7a-86e9-d5707c667712" />
 
 We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/smr-portal/database).
 
