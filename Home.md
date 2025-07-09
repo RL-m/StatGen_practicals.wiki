@@ -53,14 +53,14 @@ RStudio `View > Move Focus to Terminal`
 
 ### b. Move the downloaded software to the target folder
 
-    mv /Where/you/download/gcta ./gcta 
+    mv /Where/you/download/gcta ./gcta.exe
     # For Mac, the GCTA software is usually in  /Users/yourname/Downloads/gcta-1.94.1-macOS-x86_64/gcta-1.94.1
     # For Windows, the GCTA software is usually in /c/Users/yourname/Downloads/gcta-1.94.1-Win-x86_64/gcta-1.94.1-Win-x86_64/exe/gcta64.exe
-    mv /Where/you/download/smr ./smr
+    mv /Where/you/download/smr ./smr.exe
 
 ### c. Make sure GCTA and SMR are able to run
-    ./gcta
-    ./smr
+    ./gcta.exe
+    ./smr.exe
 
 If GCTA and SMR are running normally, the following message will show up.
 
@@ -71,7 +71,7 @@ If GCTA and SMR are running normally, the following message will show up.
 # Practice 1. Simulate a GWAS data
 ## Step1. Randomly select 5 causal variants with non-zero effect sizes on the phenotype (R)
     workAdd <- "/Your/address/StstGen_practicals" # copy your working address from Terminal `pwd` output.
-    # For Windows, you need to change the "/c/Users" prefix into "C:/Users"
+    # For Windows, please change the "/c/Users" prefix to "C:/Users"
     
     setwd(workAdd) # enter the working address in R
     
@@ -89,18 +89,18 @@ If GCTA and SMR are running normally, the following message will show up.
     fwrite(as.data.frame(snpList),"test.snplist",row.names=F,col.names=F,quote=F)
 
 ## Step2. Simulate phenotype (GCTA) (18.13 sec)
-    system("./gcta --bfile 1kgp3_EUR.hg38.hp3 --simu-qt --simu-causal-loci test.snplist --simu-hsq 0.2 --out test")
+    system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --simu-qt --simu-causal-loci test.snplist --simu-hsq 0.2 --out test")
     
     system("head test.phen") # the phenotype file
 test.par, test.phen, and test.log will be generated
 
 ## Step3. Compute grm (GCTA) (21 sec)
-    system("./gcta --bfile 1kgp3_EUR.hg38.hp3 --make-grm --out test")
+    system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --make-grm --out test")
 
 test.grm.N.bin, test.grm.bin, test.grm.id, and a new test.log will be generated
 
 ## Step4. Calculate heritability (GCTA) (< 1 sec)
-    system("./gcta --grm test --pheno test.phen --reml --out test")
+    system("./gcta.exe --grm test --pheno test.phen --reml --out test")
     system("cat test.hsq")
 
 test.hsq will be generated
@@ -109,7 +109,7 @@ test.hsq will be generated
 
 
 ## Step5. Calculate PCA (GCTA) (< 1 sec)
-    system("./gcta --grm test --pca --out test")
+    system("./gcta.exe --grm test --pca --out test")
 
 test.eigenval and test.eigenvec will be generated
 
@@ -126,12 +126,12 @@ test.eigenval and test.eigenvec will be generated
 
 ## Step6. Perform GWAS (GCTA-fastGWA)
 ### a. Make sparse grm (< 1 sec)
-    system("./gcta --grm test --make-bK-sparse 0.05 --out test")
+    system("./gcta.exe --grm test --make-bK-sparse 0.05 --out test")
 
 test.grm.sp and test.grm.id will be generated
 
 ### b. Run fastGWA  (8 sec)
-    system("./gcta --bfile 1kgp3_EUR.hg38.hp3 --grm-sparse test --fastGWA-mlm --pheno test.phen --out test")
+    system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --grm-sparse test --fastGWA-mlm --pheno test.phen --out test")
     system("head test.fastGWA")
 
 test.fastGWA will be generated
@@ -175,7 +175,7 @@ There are 3 pre-processed GWAS summary statistics in the COJO format.
 
 ## Step2. Run SMR (SMR) (35 sec)
     # Please choose any of the 4 GWAS data for the analysis
-    system("./smr --bfile 1kgp3_EUR.hg38.hp3 --gwas-summary CAD_NG2022.hp3.ma --beqtl-summary westra_eqtl --maf 0.01 --thread-num 2 --out CAD")
+    system("./smr.exe --bfile 1kgp3_EUR.hg38.hp3 --gwas-summary CAD_NG2022.hp3.ma --beqtl-summary westra_eqtl --maf 0.01 --thread-num 2 --out CAD")
     system("head -n3 CAD.smr")
 
 CAD.smr and CAD.snp_failed_freq_ck.list will be generated
@@ -204,7 +204,7 @@ We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/sm
 Set LDL as the exposure. Set CAD, HDL, and IQ as outcomes.
 
 ## Step2. Run GSMR bidirection (GCTA) (62 sec)
-    system("./gcta --bfile 1kgp3_EUR.hg38.hp3 --gsmr-file exposure.list outcome.list --gsmr-direction 2 --effect-plot --thread-num 4 --out test")
+    system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --gsmr-file exposure.list outcome.list --gsmr-direction 2 --effect-plot --thread-num 4 --out test")
 
 test.gsmr, test.eff_plot.gz, test.freq.badsnps, and test.badsnps files will be generated.
 
