@@ -3,7 +3,9 @@ Welcome to the StatGen_practicals wiki!
 
 
 ## Step1. Download the matched version of GCTA and SMR
+
 ### a. Download
+
 [GCTA](https://yanglab.westlake.edu.cn/software/gcta/#Download)
 
 [SMR](https://yanglab.westlake.edu.cn/software/smr/#Download)
@@ -11,6 +13,7 @@ Welcome to the StatGen_practicals wiki!
 For **Mac chip** please choose the "arm64" version.
 
 ### b. Unzip
+
 For Mac, please pass the permission manually (`System Settings > Privacy & Security`).
 <img width="472" alt="Screenshot 2025-07-09 at 09 22 32" src="https://github.com/user-attachments/assets/ae203ff7-aa77-45e4-ba44-badf6801841f" />
 
@@ -18,11 +21,13 @@ For Mac, please pass the permission manually (`System Settings > Privacy & Secur
 ## Step2. Download the R and R studio
 
 ### a. Download
+
 [R](https://cran.rstudio.com/)
 
 [R studio](https://posit.co/download/rstudio-desktop/)
 
 ### b. Open the R studio and install the following R packages
+
     install.packages("data.table") # for faster input and output
     install.packages("CMplot") # for Manhattan plot
     library(data.table)
@@ -90,7 +95,7 @@ test.par, test.phen, and test.log will be generated
 
 test.grm.N.bin, test.grm.bin, test.grm.id, and a new test.log will be generated
 
-## Step4. Calculate heritability (GCTA) # (<1 sec)
+## Step4. Calculate heritability (GCTA) (<1 sec)
     system("./gcta --grm test --pheno test.phen --reml --out test")
     system("cat test.hsq")
 
@@ -163,7 +168,7 @@ There are 3 pre-processed GWAS summary statistics in the COJO format.
 ### c. LD reference
 1kgp3_EUR.hg38.hp3.bed, 1kgp3_EUR.hg38.hp3.bim, and 1kgp3_EUR.hg38.hp3.fam are the genotype files that can provide LD reference for SMR.
 
-## Step2. Run SMR (35 sec)
+## Step2. Run SMR (SMR) (35 sec)
     # Please choose any of the 4 GWAS data for the analysis
     system("./smr --bfile 1kgp3_EUR.hg38.hp3 --gwas-summary CAD_NG2022.hp3.ma --beqtl-summary westra_eqtl --maf 0.01 --thread-num 2 --out CAD")
     system("head -n3 CAD.smr")
@@ -188,7 +193,7 @@ We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/sm
 
 Set LDL as the exposure. Set CAD, HDL, and IQ as outcomes.
 
-## Step2. Run GSMR bidirection (62 sec)
+## Step2. Run GSMR bidirection (GCTA) (62 sec)
     system("./gcta --bfile 1kgp3_EUR.hg38.hp3 --gsmr-file exposure.list outcome.list --gsmr-direction 2 --effect-plot --thread-num 4 --out test")
 
 test.gsmr, test.eff_plot.gz, test.freq.badsnps, and test.badsnps files will be generated.
