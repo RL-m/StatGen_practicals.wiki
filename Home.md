@@ -56,6 +56,7 @@ For Windows, the downloaded items are usually in /c/Users/yourname/Downloads
 
 For **Mac chip** please choose the "arm64" version.
 
+Unzip the package.
 
 ## Step4. Organize your working address
 ### a. Prepare your working address **(Terminal)**
@@ -64,11 +65,17 @@ For **Mac chip** please choose the "arm64" version.
 
 ### b. Move the downloaded software to the target folder **(Terminal)**
 
-    mv /Where/you/download/gcta ./gcta.exe
+GCTA:
 
-For Mac, the GCTA software is usually in  /Users/yourname/Downloads/gcta-1.94.1-macOS-x86_64/gcta-1.94.1
+    # For Mac
+    mv /Users/yourname/Downloads/gcta-1.94.1-macOS-x86_64/gcta-1.94.1 ./gcta.exe
+    # For **Mac chip**, the GCTA software you downloaded will be /Users/yourname/Downloads/gcta-1.94.1-macOS-arm64/gcta-1.94.1
+    
+    # For Windows
+    mv /c/Users/yourname/Downloads/gcta-1.94.1-Win-x86_64/exe/* ./
+    mv ./gcta64.exe ./gcta.exe
 
-For Windows, the GCTA software is usually in /c/Users/yourname/Downloads/gcta-1.94.1-Win-x86_64/gcta-1.94.1-Win-x86_64/exe/gcta64.exe
+SMR:
 
     # For Mac
     mv /Users/yourname/Downloads/smr_Mac ./smr.exe
@@ -275,6 +282,6 @@ test.gsmr, test.eff_plot.gz, test.freq.badsnps, and test.badsnps files will be g
 ## 1. Explore the SMR portal
 ## 2. Explore other modules of GCTA and SMR
 
-e.g. GCTA-COJO, GCTA-mBat-combo, SMR-multi, SMR-query, etc. 
+e.g. GCTA-COJO, GCTA-mBat-combo, vQTL, SMR-multi, SMR-query, etc. 
 
 
