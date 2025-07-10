@@ -28,19 +28,26 @@ RStudio `View > Move Focus to Terminal`
     # git version XX (Apple Git-154) or git version XX.windows.X
 
 
-If not, pleas install git first.
-
-For Mac, enter `git` in terminal to install.
-
-For Windows, download the package [git](https://git-scm.com/downloads/win) and install.
-
-
-### c. Clone a “StatGen_practicals" folder to the current address **(Terminal)**
+### c1. If you have installed git, please download the datasets by git **(Terminal)**
     git clone https://github.com/RL-m/StatGen_practicals.git
     cd StatGen_practicals # Enter the folder
     ls # list all the datasets in the folder
 
 <img width="202" alt="Screenshot 2025-07-09 at 13 37 08" src="https://github.com/user-attachments/assets/cefd4774-aa77-40ec-9d80-7a1cf495c447" />
+
+### c2. If you haven't installed git, please download the datasets by OneDrive link
+
+[StatGen_practicals.tar.gz](https://westlakeu-my.sharepoint.com/:u:/g/personal/maruilei_westlake_edu_cn/EaGUksa5tidEgOEI3wNsoMwBOs50409YeS9vDNAyv-6Raw?e=LrC8wf)
+
+Decompress the package and enter the folder:
+
+    tar -xzvf /Where/you/download/StatGen_practicals.tar.gz # 
+    cd StatGen_practicals # Enter the folder
+    ls # list all the datasets in the folder
+
+For Mac, the downloaded items are usually in /Users/yourname/Downloads
+
+For Windows, the downloaded items are usually in /c/Users/yourname/Downloads
 
 
 ## Step3. Download the matched version of GCTA and SMR
