@@ -26,7 +26,7 @@ For Mac, please pass the permission manually (`System Settings > Privacy & Secur
 
 [R studio](https://posit.co/download/rstudio-desktop/)
 
-### b. Open the R studio and install the following R packages **(R Console)**
+### b. Open the R studio and install the following R packages **(RStudio Console)**
 
     install.packages("data.table") # for faster input and output
     install.packages("CMplot") # for Manhattan plot
@@ -41,7 +41,8 @@ RStudio `View > Move Focus to Terminal`
 ### b. Check if you have installed git **(Terminal)**
 
     git -v
-    # git version 2.39.5 (Apple Git-154) or (Windows)
+    # git version XX (Apple Git-154) or git version XX.windows.X
+
 
 If not, pleas install git first.
 
@@ -80,7 +81,7 @@ For Windows, the GCTA software is usually in /c/Users/yourname/Downloads/gcta-1.
 
 **Please notice that for convenience, the following practicals will all be finished in the RStudio Console by R code.**
 
-    workAdd <- "/Your/address/StstGen_practicals" # copy your working address from Terminal `pwd` output (Step4.a.)
+    workAdd <- "/Your/address/StatGen_practicals" # copy your working address from Terminal `pwd` output (Step4.a.)
     # For Windows, please change the "/c/Users" prefix to "C:/Users"
     
     setwd(workAdd) # enter the working address in R
@@ -101,7 +102,7 @@ If GCTA and SMR are running normally, the following message will show up.
 <img width="400" alt="Screenshot 2025-07-10 at 10 01 32" src="https://github.com/user-attachments/assets/9c80b25c-17fb-479d-bd59-f25e06c0c6a5" />
 
 
-# Practice 1. Simulate a GWAS data
+# Practice 1. Simulate a GWAS summary statistics (GCTA)
 ## Step1. Randomly select 5 causal variants with non-zero effect sizes on the phenotype (R)
 
 
@@ -188,7 +189,7 @@ Rect_Manhtn.P.pdf will be generated.
 
 
 
-# Practice 2. SMR analysis
+# Practice 2. Integration of GWAS and eQTL to find gene targets (SMR analysis)
 ## Step1. Prepare the input datasets
 ### a. eQTL data
     system("tar -zxvf westra_eqtl.tar.gz")
@@ -236,7 +237,7 @@ Following figure shows one of the significant CAD-associated genes: _NT5C2_
 
 We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/smr-portal/database).
 
-# Practice 3. GSMR analysis
+# Practice 3. Causal associations between complex traits (GSMR)
 ## Step1. Generate exposure and outcome files
     exposure <- data.frame(ID="LDL",ADD=paste0(workAdd,"/LDL_2021_Nature.hp3.ma"))
     outcome <- data.frame(ID=c("CAD","HDL","IQ"),ADD=paste0(workAdd,c("/CAD_NG2022.hp3.ma","/HDL_2021_Nature.hp3.ma","/IQ_NG_2018.hp3.ma")))
