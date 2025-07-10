@@ -26,7 +26,7 @@ For Mac, please pass the permission manually (`System Settings > Privacy & Secur
 
 [R studio](https://posit.co/download/rstudio-desktop/)
 
-### b. Open the R studio and install the following R packages
+### b. Open the R studio and install the following R packages **(R Console)**
 
     install.packages("data.table") # for faster input and output
     install.packages("CMplot") # for Manhattan plot
@@ -38,7 +38,19 @@ For Mac, please pass the permission manually (`System Settings > Privacy & Secur
 
 RStudio `View > Move Focus to Terminal`
 
-### b. Clone a “StatGen_practicals" folder to the current address (<1min)
+### b. Check if you have installed git **(Terminal)**
+
+    git -v
+    # git version 2.39.5 (Apple Git-154) or (Windows)
+
+If not, pleas install git first.
+
+For Mac, enter `git` in terminal to install.
+
+For Windows, download the package [git](https://git-scm.com/downloads/win) and install.
+
+
+### c. Clone a “StatGen_practicals" folder to the current address **(Terminal)**
     git clone https://github.com/RL-m/StatGen_practicals.git
     cd StatGen_practicals # Enter the folder
     ls # list all the datasets in the folder
@@ -47,15 +59,16 @@ RStudio `View > Move Focus to Terminal`
 
 
 ## Step4. Organize your working address
-### a. Prepare your working address
+### a. Prepare your working address **(Terminal)**
     pwd # shown bellow is your working address
     # Usually, it is /Users/yourname/StatGen_practicals for Mac and /c/Users/yourname/StatGen_practicals for Windows
 
-### b. Move the downloaded software to the target folder
+### b. Move the downloaded software to the target folder **(Terminal)**
 
     mv /Where/you/download/gcta ./gcta.exe
 
 For Mac, the GCTA software is usually in  /Users/yourname/Downloads/gcta-1.94.1-macOS-x86_64/gcta-1.94.1
+
 For Windows, the GCTA software is usually in /c/Users/yourname/Downloads/gcta-1.94.1-Win-x86_64/gcta-1.94.1-Win-x86_64/exe/gcta64.exe
 
     # For Mac
@@ -63,22 +76,11 @@ For Windows, the GCTA software is usually in /c/Users/yourname/Downloads/gcta-1.
     # For Windows
     cp /c/Users/yourname/Downloads/smr-1.3.1-win-x86_64/smr-1.3.1-win-x86_64/* ./
 
+### c. Set RStudio working address **(RStudio Console)**
 
-### c. Make sure GCTA and SMR are able to run
-    ./gcta.exe
-    ./smr.exe
+**Please notice that for convenience, the following practicals will all be finished in the RStudio Console by R code.**
 
-If GCTA and SMR are running normally, the following message will show up.
-
-<img width="574" alt="Screenshot 2025-07-08 at 22 54 07" src="https://github.com/user-attachments/assets/674929a3-b57a-4bd3-b77a-6de7ca0ee6a6" />
-<img width="480" alt="Screenshot 2025-07-09 at 09 31 21" src="https://github.com/user-attachments/assets/f62dbaab-c1c9-4eb0-9788-efe26ed42770" />
-
-
-# Practice 1. Simulate a GWAS data
-## Step1. Randomly select 5 causal variants with non-zero effect sizes on the phenotype (R)
-### a. Set RStudio working address
-
-    workAdd <- "/Your/address/StstGen_practicals" # copy your working address from Terminal `pwd` output.
+    workAdd <- "/Your/address/StstGen_practicals" # copy your working address from Terminal `pwd` output (Step4.a.)
     # For Windows, please change the "/c/Users" prefix to "C:/Users"
     
     setwd(workAdd) # enter the working address in R
@@ -86,6 +88,22 @@ If GCTA and SMR are running normally, the following message will show up.
 Simultaneously, you can set the RStudio file window to the working address by:
 
 `Files > More file commands > Go To Working Directory`
+
+### d. Make sure GCTA and SMR are able to run **(RStudio Console)**
+
+    system("./gcta.exe")
+    system("./smr.exe")
+
+If GCTA and SMR are running normally, the following message will show up.
+
+<img width="400" alt="Screenshot 2025-07-10 at 10 01 23" src="https://github.com/user-attachments/assets/d52728aa-07da-4679-be9b-24b326fa9889" />
+
+<img width="400" alt="Screenshot 2025-07-10 at 10 01 32" src="https://github.com/user-attachments/assets/9c80b25c-17fb-479d-bd59-f25e06c0c6a5" />
+
+
+# Practice 1. Simulate a GWAS data
+## Step1. Randomly select 5 causal variants with non-zero effect sizes on the phenotype (R)
+
 
 ### b. Unpack and read the genotype package
     system("tar -xzvf 1kgp3_EUR.hg38.hp3.tar.gz") # unpack the genotype files
