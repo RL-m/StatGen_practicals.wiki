@@ -79,6 +79,7 @@ SMR:
 
     # For Mac
     mv /Users/yourname/Downloads/smr_Mac ./smr.exe
+    
     # For Windows
     mv /c/Users/yourname/Downloads/smr-1.3.1-win-x86_64/* ./
     mv ./smr-1.3.1-win.exe ./smr.exe
@@ -235,7 +236,7 @@ There are 3 files that store the genotype information and provide LD reference f
 
 CAD.smr and CAD.snp_failed_freq_ck.list will be generated
 
-## Step3. Result 
+## Step3. Analyze the results 
     smr <- fread("CAD.smr",header=T)
     significant_genes <- smr[smr$p_SMR<0.05/nrow(smr) & smr$p_HEIDI > 0.01,]
     dim(significant_genes) # the result could be different if you use other traits
