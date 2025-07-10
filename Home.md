@@ -37,12 +37,10 @@ RStudio `View > Move Focus to Terminal`
 
 ### c2. If you haven't installed git, please download the datasets by OneDrive link
 
-[StatGen_practicals.tar.gz](https://westlakeu-my.sharepoint.com/:u:/g/personal/maruilei_westlake_edu_cn/EaGUksa5tidEgOEI3wNsoMwBOs50409YeS9vDNAyv-6Raw?e=LrC8wf)
+[StatGen_practicals.tar.gz](https://westlakeu-my.sharepoint.com/:u:/g/personal/maruilei_westlake_edu_cn/ETHDHP-85N9KqVGKvOMjV7cBZgLm3xX-SYRMr2K6W6dOjg?e=ALXH9Z)
 
-Decompress the package and enter the folder:
-
-    tar -xzvf /Where/you/download/StatGen_practicals.tar.gz # 
-    cd StatGen_practicals # Enter the folder
+    tar -xzvf /Where/you/download/StatGen_practicals.tar.gz $ Unpack the folder
+    cd /Where/you/download/StatGen_practicals # Enter the folder
     ls # list all the datasets in the folder
 
 For Mac, the downloaded items are usually in /Users/yourname/Downloads
@@ -75,7 +73,7 @@ For Windows, the GCTA software is usually in /c/Users/yourname/Downloads/gcta-1.
     # For Mac
     mv /Users/yourname/Downloads/smr_Mac ./smr.exe
     # For Windows
-    mv /c/Users/yourname/Downloads/smr-1.3.1-win-x86_64/smr-1.3.1-win-x86_64/* ./
+    mv /c/Users/yourname/Downloads/smr-1.3.1-win-x86_64/* ./
     mv ./smr-1.3.1-win.exe ./smr.exe
 
 ### c. Set RStudio working address **(RStudio Console)**
@@ -131,20 +129,22 @@ If GCTA and SMR are running normally, the following messages will show up.
     # Write the snp list into a text file
     fwrite(as.data.frame(snpList),"test.snplist",row.names=F,col.names=F,quote=F)
 
+File "test.snplist" will be generated.
+
 ## Step2. Simulate phenotype
     system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --simu-qt --simu-causal-loci test.snplist --simu-hsq 0.2 --out test")
     
-test.par, test.phen, and test.log will be generated
+Files "test.par", "test.phen", and "test.log" will be generated.
 
 ## Step3. Compute grm
     system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --make-grm --out test")
 
-test.grm.N.bin, test.grm.bin, test.grm.id, and a new test.log will be generated
+Files "test.grm.N.bin", "test.grm.bin", "test.grm.id", and a new "test.log" will be generated.
 
 ## Step4. Calculate heritability
     system("./gcta.exe --grm test --pheno test.phen --reml --out test")
 
-test.hsq will be generated
+File "test.hsq" will be generated. V(G)/Vp is the SNP-based heritability.
 
 <img width="235" alt="Screenshot 2025-07-09 at 13 32 04" src="https://github.com/user-attachments/assets/041e98fb-bde9-443f-ad3d-dab7570d8fa3" />
 
@@ -152,7 +152,7 @@ test.hsq will be generated
 ## Step5. Calculate PCA
     system("./gcta.exe --grm test --pca --out test")
 
-test.eigenval and test.eigenvec will be generated
+Files "test.eigenval" and "test.eigenvec" will be generated. 
 
     # plot PCA results #
     pc <- fread("test.eigenvec")
@@ -163,18 +163,20 @@ test.eigenval and test.eigenvec will be generated
     all$col[all$V1 %in% pc$V1] <- "red"
     plot(all$V3, all$V4, xlab="PC1", ylab="PC2", col=all$col)
 
+Here, we used the eigen vectors to plot the population stratifications. The red circles represent our samples (from Europe) and the grey circles represent all samples in 1000 Genome project 3 (including Europeans, Afrians, East Asians, Americans, and South Asians). 
+
 <img width="593" alt="Screenshot 2025-07-09 at 09 58 42" src="https://github.com/user-attachments/assets/8a20ca10-2153-4a92-a226-67a8ba5d8358" />
 
 ## Step6. Perform GWAS
 ### a. Make sparse grm
     system("./gcta.exe --grm test --make-bK-sparse 0.05 --out test")
 
-test.grm.sp and test.grm.id will be generated
+File "test.grm.sp" will be generated. All genetic correlations < 0.05 will be set to 0.
 
 ### b. Run fastGWA
     system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --grm-sparse test --fastGWA-mlm --pheno test.phen --out test")
 
-test.fastGWA will be generated
+File "test.fastGWA" will be generated, which contain the GWAS summary statistics in the COJO format.
 
 <img width="821" alt="Screenshot 2025-07-09 at 16 23 31" src="https://github.com/user-attachments/assets/ebcff418-3a9a-4e0f-8063-462d8b793ed5" />
 
@@ -192,7 +194,7 @@ test.fastGWA will be generated
        file.output=TRUE,verbose=TRUE,width=14,height=6,cex=0.8,band=0.5,
        col=c("#0073C2FF","#EFC000","#868686","#CD534C","#7AA6DC","#003C67","#8F7700","#3B3B3B","#A73030","#4A6990"))
 
-Rect_Manhtn.P.pdf will be generated.
+File "Rect_Manhtn.P.pdf" will be generated. There could be < 5 peaks on the plot because the effect sizes of the causal variants were different (randomly generated from the standard normal distribution).
 
 <img width="1086" alt="Screenshot 2025-07-09 at 14 24 30" src="https://github.com/user-attachments/assets/9bd8da4f-cab9-44ab-87eb-262ccd91dca9" />
 
@@ -213,6 +215,8 @@ There are 4 pre-processed GWAS summary statistics in the COJO format:
 
 CAD_NG2022.hp3.ma, HDL_2021_Nature.hp3.ma, IQ_NG_2018.hp3.ma, and LDL_2021_Nature.hp3.ma.
 
+These files contain the GWAS summary statistics of LDL (Low-density lipoprotein), CAD (Coronary artery disease), HDL (High-density lipoprotein), and IQ (Intelligence quotient).
+
 ### c. LD reference
 There are 3 files that store the genotype information and provide LD reference for SMR:
 
@@ -232,7 +236,7 @@ CAD.smr and CAD.snp_failed_freq_ck.list will be generated
 
 50 genes associated with CAD passed the SMR test.
 
-Following figure shows one of the significant CAD-associated genes: _NT5C2_
+We had drawn the following figure to show one of the significant CAD candidate genes: _NT5C2_
 
 <img width="416" alt="image" src="https://github.com/user-attachments/assets/7facb283-a93a-4d7a-86e9-d5707c667712" />
 
@@ -246,7 +250,7 @@ We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/sm
     fwrite(exposure,paste0(workAdd,"/exposure.list"),quote=F,sep="\t",col.names=F,row.names=F)
     fwrite(outcome,paste0(workAdd,"/outcome.list"),quote=F,sep="\t",col.names=F,row.names=F) 
 
-Set LDL (Low-density lipoprotein) as the exposure. Set CAD (Coronary artery disease), HDL (High-density lipoprotein), and IQ (Intelligence quotient) as outcomes.
+File "exposure.list" and "outcome.list" will be generated, containing the trait names and addresses to the summary statistics. Set LDL as the exposure. Set CAD, HDL, and IQ as outcomes.
 
 ## Step2. Run GSMR bidirection
     system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --gsmr-file exposure.list outcome.list --gsmr-direction 2 --effect-plot --thread-num 4 --out test")
@@ -266,3 +270,11 @@ test.gsmr, test.eff_plot.gz, test.freq.badsnps, and test.badsnps files will be g
 <img width="294" alt="Screenshot 2025-07-09 at 14 09 10" src="https://github.com/user-attachments/assets/aceb880c-9830-4c08-b933-5126f7594036" />
 
 <img width="299" alt="Screenshot 2025-07-09 at 14 09 48" src="https://github.com/user-attachments/assets/66f82627-bdc2-4305-807b-63ecbae24fbb" />
+
+# Extensions
+## 1. Explore the SMR portal
+## 2. Explore other modules of GCTA and SMR
+
+e.g. GCTA-COJO, GCTA-mBat-combo, SMR-multi, SMR-query, etc. 
+
+
