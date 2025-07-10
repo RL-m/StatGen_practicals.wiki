@@ -1,24 +1,7 @@
 Welcome to the StatGen_practicals wiki!
 # Prepare the data and software
 
-
-## Step1. Download the matched version of GCTA and SMR
-
-### a. Download
-
-[GCTA](https://yanglab.westlake.edu.cn/software/gcta/#Download)
-
-[SMR](https://yanglab.westlake.edu.cn/software/smr/#Download)
-
-For **Mac chip** please choose the "arm64" version.
-
-### b. Unzip
-
-For Mac, please pass the permission manually (`System Settings > Privacy & Security`).
-<img width="472" alt="Screenshot 2025-07-09 at 09 22 32" src="https://github.com/user-attachments/assets/ae203ff7-aa77-45e4-ba44-badf6801841f" />
-
-
-## Step2. Download the R and R studio
+## Step1. Download the R and R studio
 
 ### a. Download
 
@@ -33,7 +16,8 @@ For Mac, please pass the permission manually (`System Settings > Privacy & Secur
     library(data.table)
     library(CMplot)
 
-## Step3. Open the terminal and download the datasets
+
+## Step2. Open the terminal and download the datasets
 ### a. Open the terminal
 
 RStudio `View > Move Focus to Terminal`
@@ -57,6 +41,15 @@ For Windows, download the package [git](https://git-scm.com/downloads/win) and i
     ls # list all the datasets in the folder
 
 <img width="202" alt="Screenshot 2025-07-09 at 13 37 08" src="https://github.com/user-attachments/assets/cefd4774-aa77-40ec-9d80-7a1cf495c447" />
+
+
+## Step3. Download the matched version of GCTA and SMR
+
+[GCTA](https://yanglab.westlake.edu.cn/software/gcta/#Download)
+
+[SMR](https://yanglab.westlake.edu.cn/software/smr/#Download)
+
+For **Mac chip** please choose the "arm64" version.
 
 
 ## Step4. Organize your working address
@@ -96,6 +89,14 @@ Simultaneously, you can set the RStudio file window to the working address by:
     system("./gcta.exe")
     system("./smr.exe")
 
+Pass the permissions:
+
+For Mac: `System Settings > Privacy & Security > Allow Anyway > Open Anyway`
+
+<img width="472" alt="Screenshot 2025-07-09 at 09 22 32" src="https://github.com/user-attachments/assets/ae203ff7-aa77-45e4-ba44-badf6801841f" />
+
+For Windows: `More info > Run anyway`
+
 If GCTA and SMR are running normally, the following messages will show up.
 
 <img width="400" alt="Screenshot 2025-07-10 at 10 01 23" src="https://github.com/user-attachments/assets/d52728aa-07da-4679-be9b-24b326fa9889" />
@@ -104,7 +105,7 @@ If GCTA and SMR are running normally, the following messages will show up.
 
 
 # Practice 1. Simulate GWAS data **(GCTA)**
-## Step1. Randomly select 5 causal variants with non-zero effect sizes on the phenotype (R)
+## Step1. Randomly select 5 causal variants with non-zero effect sizes on the phenotype
 
 
 ### a. Unpack and read the genotype package
