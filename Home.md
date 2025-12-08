@@ -10,7 +10,7 @@ Welcome to the StatGen_practicals wiki!
 [R studio](https://posit.co/download/rstudio-desktop/)
 
 ### b. Open the R studio and install the following R packages **(RStudio Console)**
-
+    # R command
     install.packages("data.table") # for faster input and output
     install.packages("CMplot") # for Manhattan plot
     library(data.table)
@@ -23,12 +23,13 @@ Welcome to the StatGen_practicals wiki!
 RStudio `View > Move Focus to Terminal`
 
 ### b. Check if you have installed git **(Terminal)**
-
+    # Linux command
     git -v
     # git version XX (Apple Git-154) or git version XX.windows.X
 
 
 ### c1. If you have installed git, please download the datasets by git **(Terminal)**
+    # Linux command
     git clone https://github.com/RL-m/StatGen_practicals.git
     cd StatGen_practicals # Enter the folder
     ls # list all the datasets in the folder
@@ -39,6 +40,7 @@ RStudio `View > Move Focus to Terminal`
 
 [StatGen_practicals.tar.gz](https://westlakeu-my.sharepoint.com/:u:/g/personal/maruilei_westlake_edu_cn/ETHDHP-85N9KqVGKvOMjV7cBZgLm3xX-SYRMr2K6W6dOjg?e=ALXH9Z)
 
+    # Linux command
     tar -xzvf /Where/you/download/StatGen_practicals.tar.gz $ Unpack the folder
     cd /Where/you/download/StatGen_practicals # Enter the folder
     ls # list all the datasets in the folder
@@ -60,6 +62,7 @@ Unzip the package.
 
 ## Step4. Organize your working address
 ### a. Prepare your working address **(Terminal)**
+    # Linux command
     pwd # shown bellow is your working address
     # Usually, it is /Users/yourname/StatGen_practicals for Mac and /c/Users/yourname/StatGen_practicals for Windows
 
@@ -67,19 +70,23 @@ Unzip the package.
 
 GCTA:
 
+    # Linux command
     # For Mac
     mv /Users/yourname/Downloads/gcta-1.94.1-macOS-x86_64/gcta-1.94.1 ./gcta.exe
     # For **Mac chip**, the GCTA software you downloaded will be /Users/yourname/Downloads/gcta-1.94.1-macOS-arm64/gcta-1.94.1
     
+    # Linux command
     # For Windows
     mv /c/Users/yourname/Downloads/gcta-1.94.1-Win-x86_64/exe/* ./
     mv ./gcta64.exe ./gcta.exe
 
 SMR:
 
+    # Linux command
     # For Mac
     mv /Users/yourname/Downloads/smr_Mac ./smr.exe
     
+    # Linux command
     # For Windows
     mv /c/Users/yourname/Downloads/smr-1.3.1-win-x86_64/* ./
     mv ./smr-1.3.1-win.exe ./smr.exe
@@ -88,9 +95,11 @@ SMR:
 
 **Please notice that for convenience, the following practicals will all be finished in the RStudio Console by R code.**
 
+    # R command
     workAdd <- "/Your/address/StatGen_practicals" # copy your working address from Terminal `pwd` output (Step4.a.)
     # For Windows, please change the "/c/Users" prefix to "C:/Users"
     
+    # R command
     setwd(workAdd) # enter the working address in R
 
 Simultaneously, you can set the RStudio file window to the working address by:
@@ -98,9 +107,10 @@ Simultaneously, you can set the RStudio file window to the working address by:
 `Files > More file commands > Go To Working Directory`
 
 ### d. Make sure GCTA and SMR are able to run **(RStudio Console)**
-
-    system("./gcta.exe")
-    system("./smr.exe")
+    
+    # Linux command
+    ./gcta.exe
+    ./smr.exe
 
 Pass the permissions:
 
