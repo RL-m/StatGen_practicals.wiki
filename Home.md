@@ -122,9 +122,10 @@ If GCTA and SMR are running normally, the following messages will show up.
 
 
 ### a. Unpack and read the genotype package
-    system("tar -xzvf 1kgp3_EUR.hg38.hp3.tar.gz") # unpack the genotype files
+    # Linux command: unpack the genotype files
+    tar -xzvf 1kgp3_EUR.hg38.hp3.tar.gz 
     
-    # read the genotype file
+    # R command: read the genotype file
     bim <- fread("1kgp3_EUR.hg38.hp3.bim",col.names=c("CHR","SNP","MOL","POS","A1","A2"), colClasses=c(rep("character",6)))
     head(bim)
 
@@ -132,25 +133,28 @@ If GCTA and SMR are running normally, the following messages will show up.
 
 ### b. Select causal variants and write the causal SNP list
 
-    # Select causal variants
+    # R command: Select causal variants
     snpList <- sample(bim$SNP,5)
-    # Write the snp list into a text file
+    # R command: Write the snp list into a text file
     fwrite(as.data.frame(snpList),"test.snplist",row.names=F,col.names=F,quote=F)
 
 File "test.snplist" will be generated.
 
 ## Step2. Simulate phenotype
-    system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --simu-qt --simu-causal-loci test.snplist --simu-hsq 0.2 --out test")
+    # Linux command
+    ./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --simu-qt --simu-causal-loci test.snplist --simu-hsq 0.2 --out test
     
 Files "test.par", "test.phen", and "test.log" will be generated.
 
 ## Step3. Compute grm
-    system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --make-grm --out test")
+    # Linux command
+    ./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --make-grm --out test
 
 Files "test.grm.N.bin", "test.grm.bin", "test.grm.id", and a new "test.log" will be generated.
 
 ## Step4. Calculate heritability
-    system("./gcta.exe --grm test --pheno test.phen --reml --out test")
+    # Linux command
+    ./gcta.exe --grm test --pheno test.phen --reml --out test
 
 File "test.hsq" will be generated. V(G)/Vp is the SNP-based heritability.
 
@@ -158,11 +162,12 @@ File "test.hsq" will be generated. V(G)/Vp is the SNP-based heritability.
 
 
 ## Step5. Calculate PCA
-    system("./gcta.exe --grm test --pca --out test")
+    # Linux command
+    ./gcta.exe --grm test --pca --out test
 
 Files "test.eigenval" and "test.eigenvec" will be generated. 
 
-    # plot PCA results #
+    # R command: plot PCA results
     pc <- fread("test.eigenvec")
     plot(pc$V3, pc$V4, xlab="PC1", ylab="PC2", col="red")
     pc  <-  fread("test.eigenvec")
@@ -177,26 +182,29 @@ Here, we used the eigen vectors to plot the population stratifications. The red 
 
 ## Step6. Perform GWAS
 ### a. Make sparse grm
-    system("./gcta.exe --grm test --make-bK-sparse 0.05 --out test")
+    # Linux command
+    ./gcta.exe --grm test --make-bK-sparse 0.05 --out test
 
 File "test.grm.sp" will be generated. All genetic correlations < 0.05 will be set to 0.
 
 ### b. Run fastGWA
-    system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --grm-sparse test --fastGWA-mlm --pheno test.phen --out test")
+    # Linux command
+    ./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --grm-sparse test --fastGWA-mlm --pheno test.phen --out test
 
 File "test.fastGWA" will be generated, which contain the GWAS summary statistics in the COJO format.
 
 <img width="821" alt="Screenshot 2025-07-09 at 16 23 31" src="https://github.com/user-attachments/assets/ebcff418-3a9a-4e0f-8063-462d8b793ed5" />
 
 ### c. Generate Manhattan plot
+    # R command
     library(CMplot)
-    # read in summary statistics
+    # R command: read in summary statistics
     gwas.df<- fread("test.fastGWA",header=T)
     plot.use <- as.data.frame(gwas.df[,c("SNP","CHR","POS","P")])
     class(plot.use$CHR) <- "integer"
     class(plot.use$POS) <- "integer"
     class(plot.use$P) <- "numeric"
-    # draw and output
+    # R command: draw and output
     CMplot(plot.use,type="p",plot.type="m",LOG10=TRUE,threshold=5e-8,threshold.lty=2,
        threshold.lwd=1, threshold.col="grey",amplify=TRUE,file="pdf",
        file.output=TRUE,verbose=TRUE,width=14,height=6,cex=0.8,band=0.5,
@@ -211,7 +219,8 @@ File "Rect_Manhtn.P.pdf" will be generated. There could be < 5 peaks on the plot
 # Practice 2. Integrate GWAS and eQTL data to identify candidate genes **(SMR)**
 ## Step1. Prepare the input datasets
 ### a. eQTL data
-    system("tar -zxvf westra_eqtl.tar.gz")
+    # Linux command
+    tar -zxvf westra_eqtl.tar.gz
 
 There are 3 files that store the eQTL information:
 
@@ -231,12 +240,13 @@ There are 3 files that store the genotype information and provide LD reference f
 1kgp3_EUR.hg38.hp3.bed, 1kgp3_EUR.hg38.hp3.bim, and 1kgp3_EUR.hg38.hp3.fam.
 
 ## Step2. Run SMR
-    # Please choose any of the 4 GWAS data for the analysis
-    system("./smr.exe --bfile 1kgp3_EUR.hg38.hp3 --gwas-summary CAD_NG2022.hp3.ma --beqtl-summary westra_eqtl --maf 0.01 --thread-num 2 --out CAD")
+    # Linux command: Please choose any of the 4 GWAS data for the analysis
+    ./smr.exe --bfile 1kgp3_EUR.hg38.hp3 --gwas-summary CAD_NG2022.hp3.ma --beqtl-summary westra_eqtl --maf 0.01 --thread-num 2 --out CAD
 
 CAD.smr and CAD.snp_failed_freq_ck.list will be generated
 
 ## Step3. Analyze the results 
+    # R command
     smr <- fread("CAD.smr",header=T)
     significant_genes <- smr[smr$p_SMR<0.05/nrow(smr) & smr$p_HEIDI > 0.01,]
     dim(significant_genes) # the result could be different if you use other traits
@@ -253,6 +263,7 @@ We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/sm
 
 # Practice 3. Unravel causal associations between complex traits **(GCTA-GSMR module)**
 ## Step1. Generate exposure and outcome files
+    # R command
     exposure <- data.frame(ID="LDL",ADD=paste0(workAdd,"/LDL_2021_Nature.hp3.ma"))
     outcome <- data.frame(ID=c("CAD","HDL","IQ"),ADD=paste0(workAdd,c("/CAD_NG2022.hp3.ma","/HDL_2021_Nature.hp3.ma","/IQ_NG_2018.hp3.ma")))
     fwrite(exposure,paste0(workAdd,"/exposure.list"),quote=F,sep="\t",col.names=F,row.names=F)
@@ -261,11 +272,13 @@ We can also check the results on [SMR Portal](https://yanglab.westlake.edu.cn/sm
 File "exposure.list" and "outcome.list" will be generated, containing the trait names and addresses to the summary statistics. Set LDL as the exposure. Set CAD, HDL, and IQ as outcomes.
 
 ## Step2. Run GSMR bidirection
-    system("./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --gsmr-file exposure.list outcome.list --gsmr-direction 2 --effect-plot --thread-num 4 --out test")
+    # Linux command
+    ./gcta.exe --bfile 1kgp3_EUR.hg38.hp3 --gsmr-file exposure.list outcome.list --gsmr-direction 2 --effect-plot --thread-num 4 --out test
 
 test.gsmr, test.eff_plot.gz, test.freq.badsnps, and test.badsnps files will be generated.
 
 ## Step3. Plot SNP effects
+    # R command
     source("gsmr_plot.r")
     gsmr_data = read_gsmr_data("test.eff_plot.gz")
     gsmr_summary(gsmr_data)
